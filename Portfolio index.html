@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Fathima Shahana — Data Analyst Portfolio</title>
+<meta name="description" content="Data Analyst specialising in Power BI, SQL, Excel automation and business intelligence. Portfolio of dashboard and reporting systems built for admissions, recruitment and construction operations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f8; --surface:#ffffff; --surface-2:#eaf1f2; --ink:#10222b; --muted:#4d6570;
+  --line:#d7e2e5; --navy:#0a2233; --navy-2:#0e3049; --teal:#0e7c7b; --teal-bright:#17a398;
+  --accent:#f2b544; --accent-ink:#7a5200; --chart-2:#c8d8dc; --shadow:0 18px 45px rgba(10,34,51,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#07161f; --surface:#0c2230; --surface-2:#102c3e; --ink:#e9f2f4; --muted:#a7bcc4;
+    --line:#1d3d4f; --navy:#081c2a; --navy-2:#0c2a3f; --teal:#2bb3a3; --teal-bright:#35c4b2;
+    --accent:#f2b544; --accent-ink:#f2c66d; --chart-2:#24465a; --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16.5px; line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* ---------- Nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--navy) 92%, transparent);
+  backdrop-filter:blur(10px); color:#eaf3f5;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:700;min-height:44px}
+.brand .mark{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(140deg,var(--teal-bright),#0b5e63);color:#fff;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;
+}
+.brand small{display:block;font-weight:500;font-size:11.5px;color:#9fc3cb;line-height:1.2}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{
+  color:#cfe2e7;text-decoration:none;font-size:14.5px;font-weight:600;
+  padding:10px 12px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center;
+}
+.nav-links a:hover{background:rgba(255,255,255,.09);color:#fff}
+@media (max-width:640px){ .brand>span:last-child{display:none} .nav-links{flex-wrap:nowrap} .nav-links a{padding:10px 7px;font-size:13.5px} }
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 62%,#0b4a4d 130%);color:#eaf3f5;overflow:hidden;position:relative}
+.hero::after{
+  content:"";position:absolute;inset:auto -120px -190px auto;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(23,163,152,.34),transparent 65%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;padding-top:64px;padding-bottom:58px;position:relative;z-index:1}
+@media (max-width:880px){ .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:44px;padding-bottom:46px} }
+.avail{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#bfe6df;
+  border:1px solid rgba(53,196,178,.45);border-radius:999px;padding:6px 13px;margin-bottom:20px;
+}
+.avail i{width:8px;height:8px;border-radius:50%;background:#35c4b2;flex:none}
+.hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;color:#fff}
+.hero .role{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;color:#8fd8cd;margin:12px 0 18px;font-family:"Bricolage Grotesque",sans-serif}
+.hero .lede{color:#c7dbe1;max-width:56ch;font-size:1.05rem}
+.hero .lede strong{color:#fff}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:12px;
+  font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  font-family:inherit;transition:transform .15s ease,background .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#231800}
+.btn-primary:hover{background:#ffc95e}
+.btn-ghost{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn svg{width:17px;height:17px;flex:none}
+.hero-meta{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:26px;color:#9fc3cb;font-size:14px}
+.hero-meta span{display:inline-flex;gap:7px;align-items:center}
+.hero-meta svg{width:15px;height:15px;color:#35c4b2;flex:none}
+
+/* hero dashboard card */
+.dash{
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:20px;
+  padding:20px;align-self:center;box-shadow:0 24px 60px rgba(0,0,0,.30);
+}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.dash-head b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9fc3cb}
+.dash-head span{font-size:12px;color:#0b2b2c;background:#7fe0d2;border-radius:999px;padding:3px 10px;font-weight:700}
+.dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dash-kpi{background:rgba(4,24,36,.55);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 15px}
+.dash-kpi .n{font-family:"Bricolage Grotesque",sans-serif;font-size:1.65rem;font-weight:800;color:#fff;line-height:1.1}
+.dash-kpi .l{font-size:12.5px;color:#9fc3cb;line-height:1.45;margin-top:3px}
+.dash-bar{margin-top:18px}
+.dash-bar .row{display:flex;justify-content:space-between;font-size:12.5px;color:#b9d2d9;margin-bottom:7px}
+.track{height:10px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.track .paid{background:linear-gradient(90deg,#17a398,#35c4b2)}
+.track .pend{background:var(--accent)}
+.legend{display:flex;gap:18px;font-size:12px;color:#9fc3cb;margin-top:9px;flex-wrap:wrap}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+
+/* ---------- Stats ---------- */
+.stats{background:var(--surface);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{padding:26px 22px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat .n{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:var(--teal);line-height:1.1}
+.stat .l{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+@media (max-width:820px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 16px}
+  .stat:nth-child(odd){border-left:none;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+
+/* ---------- Sections ---------- */
+section{padding:72px 0}
+@media (max-width:640px){ section{padding:52px 0} }
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:12px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+
+/* skills */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:880px){ .skills-grid{grid-template-columns:1fr} }
+.skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.skill-card h3{font-size:1.12rem;margin-bottom:6px}
+.skill-card>p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{
+  font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;
+  background:var(--surface-2);color:var(--ink);border:1px solid var(--line);
+}
+.tags li.hot{background:var(--navy);color:#d9f2ec;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){ .tags li.hot{background:#0e4a4d;border-color:#166a66} }
+
+/* ---------- Projects ---------- */
+.projects{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project{
+  display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;
+  padding:52px 0;border-top:1px solid var(--line);
+}
+.project:first-of-type{border-top:none;padding-top:8px}
+.project.flip .p-visual{order:-1}
+@media (max-width:920px){
+  .project{grid-template-columns:1fr;gap:28px;padding:42px 0}
+  .project.flip .p-visual{order:0}
+}
+.p-num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent-ink);letter-spacing:.1em}
+.project h3{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800;margin:8px 0 6px}
+.p-sub{color:var(--teal);font-weight:700;font-size:15px;margin-bottom:20px}
+.p-block{margin-bottom:18px}
+.p-block h4{margin:0 0 5px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:"IBM Plex Mono",monospace;font-weight:600}
+.p-block p{color:var(--ink)}
+.p-block p span{color:var(--muted)}
+.impact{
+  background:var(--surface-2);border-radius:14px;padding:16px 18px;font-size:15px;
+}
+.impact b{color:var(--teal)}
+.p-tools{margin-top:20px}
+
+.p-visual{
+  background:var(--navy);border-radius:20px;padding:22px;color:#eaf3f5;
+  box-shadow:var(--shadow);position:sticky;top:84px;
+}
+@media (max-width:920px){ .p-visual{position:static} }
+.p-visual h4{margin:0 0 16px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#9fc3cb;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.v-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.v-kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 15px}
+.v-kpi .n{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:800;color:#fff;line-height:1.12;overflow-wrap:anywhere}
+.v-kpi .l{font-size:12.5px;color:#9fc3cb;line-height:1.45;margin-top:3px}
+.v-kpi .n em{font-style:normal;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0 0 18px;padding:0}
+.chips li{font-size:12.5px;font-weight:600;border:1px solid rgba(127,224,210,.4);color:#bfe6df;border-radius:999px;padding:5px 11px}
+.bar-row{margin-bottom:14px}
+.bar-row .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#c7dbe1;margin-bottom:6px}
+.bar-row .row b{color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#17a398,#35c4b2)}
+.bar i.amber{background:linear-gradient(90deg,#e09a1f,var(--accent))}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:18px}
+.flow span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:600}
+.flow i{color:#35c4b2;font-style:normal;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs span{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;background:rgba(255,255,255,.07);color:#b9d2d9;border:1px solid rgba(255,255,255,.12)}
+.tabs span.on{background:var(--accent);color:#231800;border-color:var(--accent)}
+.kpi-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (max-width:480px){ .kpi-list{grid-template-columns:1fr} }
+.kpi-list li{
+  display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#d7e7ec;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:10px 12px;line-height:1.45;
+}
+.kpi-list svg{width:15px;height:15px;color:#35c4b2;flex:none;margin-top:3px}
+.v-note{font-size:12.5px;color:#8fb0ba;margin-top:16px;line-height:1.55}
+.support-project{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:20px;
+  padding:34px;margin:8px 0 4px;
+}
+.support-project h3{font-size:clamp(1.35rem,3vw,1.7rem);font-weight:800;margin:8px 0 6px}
+.support-project .p-sub{margin-bottom:14px}
+.support-project p.body{color:var(--muted);max-width:62ch}
+.support-project p.body strong{color:var(--ink)}
+.support-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.support-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.support-stat .n{font-family:"Bricolage Grotesque",sans-serif;font-size:1.7rem;font-weight:800;color:var(--teal);line-height:1.1}
+.support-stat .l{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.query-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.query-list li{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;background:var(--navy);color:#d9f2ec;border-radius:8px;padding:7px 10px}
+@media (prefers-color-scheme: dark){ .query-list li{background:#0e4a4d} }
+@media (max-width:820px){ .support-project{grid-template-columns:1fr;padding:26px 22px;gap:24px} }
+
+/* ---------- Timeline ---------- */
+.timeline{position:relative;margin-left:8px;padding-left:34px;border-left:2px solid var(--line);display:grid;gap:34px}
+.t-item{position:relative}
+.t-item::before{
+  content:"";position:absolute;left:-43px;top:6px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--teal);
+}
+.t-item.now::before{background:var(--accent);border-color:var(--accent)}
+.t-when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600;color:var(--teal);letter-spacing:.06em}
+.t-item h3{font-size:1.25rem;margin:5px 0 2px}
+.t-org{color:var(--muted);font-weight:600;font-size:14.5px;margin-bottom:8px}
+.t-item p{color:var(--muted);max-width:68ch}
+.t-item p strong{color:var(--ink)}
+
+/* ---------- Education / certs ---------- */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:820px){ .edu-grid{grid-template-columns:1fr} }
+.edu-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.edu-card h3{font-size:1.15rem;margin-bottom:18px}
+.edu-item{padding:14px 0;border-top:1px solid var(--line)}
+.edu-item:first-of-type{border-top:none;padding-top:0}
+.edu-item b{display:block;font-size:15.5px}
+.edu-item span{color:var(--muted);font-size:14px}
+.edu-item .yr{float:right;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--teal);font-weight:600;margin-left:12px}
+
+/* ---------- Data Talks ---------- */
+.talks{background:linear-gradient(150deg,var(--navy),#0b4a4d 135%);color:#eaf3f5;border-radius:24px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+@media (max-width:820px){ .talks{grid-template-columns:1fr;padding:32px 24px} }
+.talks h2{font-size:clamp(1.7rem,3.6vw,2.3rem);color:#fff}
+.talks p{color:#c7dbe1;margin-top:14px;max-width:58ch}
+.talks .btn{margin-top:24px}
+.sql-card{background:#04141f;border:1px solid rgba(127,224,210,.28);border-radius:16px;padding:20px 22px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.85;color:#bfe6df;overflow-x:auto}
+.sql-card .kw{color:#7fe0d2;font-weight:600}
+.sql-card .cm{color:#6d8b96}
+.sql-card .st{color:#f2c66d}
+
+/* ---------- Contact ---------- */
+.contact{text-align:center;padding-bottom:84px}
+.contact h2{font-size:clamp(2rem,5vw,3.1rem);font-weight:800;max-width:16ch;margin:0 auto}
+.contact>p{color:var(--muted);max-width:56ch;margin:18px auto 0}
+.contact .cta-row{justify-content:center}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--navy-2)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+.copy-note{font-size:13.5px;color:var(--teal);font-weight:600;min-height:22px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:13.5px}
+.foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--muted);font-weight:600;text-decoration:none;padding:6px 2px;display:inline-block;min-height:36px}
+footer a:hover{color:var(--teal)}
+
+/* Content is always visible — no scroll-reveal hiding, so the full page
+   renders correctly in print, screenshots and slow connections alike. */
+</style>
+</head>
+<body>
+
+<nav aria-label="Portfolio sections">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">FS</span><span>Fathima Shahana<small>Data Analyst · Power BI &amp; SQL</small></span></a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="avail"><i aria-hidden="true"></i>Data Analyst · Power BI, SQL &amp; Excel</span>
+      <h1>Fathima Shahana</h1>
+      <p class="role">Data Analyst &amp; Specialised Mentor — Business Intelligence, Power BI &amp; SQL</p>
+      <p class="lede">I turn scattered operational data into <strong>dashboards and automated reports that teams actually use</strong> — for admissions, multi-country recruitment and construction workforce tracking. Promoted from intern to full-time Data Analyst at Job Integral, I combine Power BI, SQL, Python, Excel and AI-assisted workflows with a mentor's habit of explaining insights clearly.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">View my projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shahanaktdatanalyst" target="_blank" rel="noopener">LinkedIn profile</a>
+        <a class="btn btn-ghost" href="mailto:fathimashahana061@gmail.com">Email me</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Dubai, UAE</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>+971 55 843 1811</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>English · Hindi · Malayalam · Arabic (basic)</span>
+      </div>
+    </div>
+
+    <div class="dash" aria-label="Snapshot of reporting systems built">
+      <div class="dash-head"><b>Systems in production</b><span>Live reporting</span></div>
+      <div class="dash-kpis">
+        <div class="dash-kpi"><div class="n">85</div><div class="l">candidates tracked across 7 destination countries</div></div>
+        <div class="dash-kpi"><div class="n">1,263</div><div class="l">labour working days tracked on one construction site</div></div>
+        <div class="dash-kpi"><div class="n">65<span style="color:#35c4b2">/76</span></div><div class="l">recorded candidate interviews completed</div></div>
+        <div class="dash-kpi"><div class="n">AED 100,697</div><div class="l">in paid invoices reconciled in the recruitment system</div></div>
+      </div>
+      <div class="dash-bar">
+        <div class="row"><span>Site wages — paid vs pending</span><span class="mono">₹12,54,724 tracked</span></div>
+        <div class="track" role="img" aria-label="Of 12,54,724 rupees in tracked site wages, 9,34,310 rupees paid and 3,20,414 rupees pending">
+          <i class="paid" style="width:74.5%"></i><i class="pend" style="width:25.5%"></i>
+        </div>
+        <div class="legend">
+          <span><i style="background:#17a398"></i>Paid ₹9,34,310</span>
+          <span><i style="background:#f2b544"></i>Pending ₹3,20,414</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="n">1+ year</div><div class="l">industry experience in BI, dashboards &amp; automated reporting</div></div>
+    <div class="stat"><div class="n">5</div><div class="l">dashboards &amp; data systems built for real operations</div></div>
+    <div class="stat"><div class="n">1,020</div><div class="l">applicant records consolidated into one SQL Server database</div></div>
+    <div class="stat"><div class="n">4,400+</div><div class="l">Excel formulas powering two automated tracking systems</div></div>
+  </div>
+</div>
+
+<main>
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Skills</p>
+      <h2>What I bring to a data team</h2>
+      <p>Dashboard development and automated reporting are my core strength, backed by solid data preparation, validation and KPI analysis — plus daily practice explaining SQL concepts in public.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>Business intelligence</h3>
+        <p>Interactive dashboards leadership can read at a glance.</p>
+        <ul class="tags">
+          <li class="hot">Power BI</li><li class="hot">DAX measures</li><li>Data modelling</li>
+          <li>Dashboard development</li><li>KPI reporting</li><li>Data visualisation</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Data &amp; querying</h3>
+        <p>Clean, validated data before any chart is drawn.</p>
+        <ul class="tags">
+          <li class="hot">SQL</li><li class="hot">Python</li><li>Data cleaning</li>
+          <li>Data validation</li><li>EDA</li><li>Trend analysis</li><li>Statistical analysis</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Reporting &amp; automation</h3>
+        <p>Formula-driven systems that replace manual weekly reporting.</p>
+        <ul class="tags">
+          <li class="hot">Microsoft Excel</li><li class="hot">AI tools</li><li>Automated reporting</li>
+          <li>MIS reporting</li><li>Performance monitoring</li><li>Student mentoring</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Selected projects</p>
+      <h2>Five projects, from admissions to SQL</h2>
+      <p>Built for working teams — including two internship projects that became the foundation of my reporting work. Figures are aggregate totals from the systems; personal records are never shown.</p>
+    </div>
+
+    <!-- Project 1: CANLEA internship report -->
+    <article class="project reveal">
+      <div>
+        <p class="p-num">PROJECT 01 · POWER BI · INTERNSHIP</p>
+        <h3>Admissions &amp; Student Performance Report — CANLEA</h3>
+        <p class="p-sub">HR / Job Integral internship — admissions, fees, conversion &amp; retention</p>
+        <div class="p-block">
+          <h4>The problem</h4>
+          <p>Admissions, fees, team performance and dropouts were hard to see in one place. <span>Management needed to know how many applications were converting, how much fee was collected versus pending, which lead sources and courses performed best, and where students were dropping out — without stitching together separate trackers.</span></p>
+        </div>
+        <div class="p-block">
+          <h4>What I built</h4>
+          <p>A 6-page interactive Power BI report that moves from executive summary to BDE-level detail: Introduction, Executive Overview, BDE Performance Analysis, Course &amp; Admission Analysis, Student Status &amp; Dropout Tracker, and Key Insights &amp; Recommendations. <span>The data model combines an admissions fact table with dropouts, refunds, a dedicated measures table and a date table. DAX measures drive KPI cards, slicers, bar, column, donut and line charts, and pivot tables — analysed by batch, course category, lead source, stream type, board and month.</span></p>
+        </div>
+        <p class="impact"><b>Impact:</b> leadership can spot conversion gaps, fee-pending risk and dropout patterns early — and the report closes with insights and recommendations management can act on, not just charts to look at.</p>
+        <div class="p-tools">
+          <ul class="tags"><li class="hot">Power BI</li><li class="hot">DAX measures</li><li>Power Query</li><li>Data modelling</li><li>KPI reporting</li></ul>
+        </div>
+      </div>
+      <div class="p-visual">
+        <h4>Report pages</h4>
+        <div class="tabs" aria-label="CANLEA report pages">
+          <span>Introduction</span><span class="on">Executive Overview</span><span>BDE Performance</span><span>Course &amp; Admissions</span><span>Dropout Tracker</span><span>Insights &amp; Recommendations</span>
+        </div>
+        <div class="v-kpis">
+          <div class="v-kpi"><div class="n">6</div><div class="l">report pages, executive summary to BDE detail</div></div>
+          <div class="v-kpi"><div class="n">5</div><div class="l">model tables: admissions, dropouts, refunds, measures, dates</div></div>
+        </div>
+        <h4>KPIs &amp; measures</h4>
+        <ul class="kpi-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Total applications</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fee collected vs fee pending</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Refunds &amp; refund amount</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pass rate % &amp; dropout rate %</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Active vs inactive students</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>BDE conversion rate</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Top lead source by fee</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Total dropouts</li>
+        </ul>
+        <p class="v-note">Sliced by batch, course category, lead source, stream type, board and month — a commercial-performance view of fee collection, conversion and retention.</p>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project flip reveal">
+      <div>
+        <p class="p-num">PROJECT 02 · POWER BI</p>
+        <h3>HR &amp; Lead Performance Dashboard</h3>
+        <p class="p-sub">Job Integral — India &amp; UAE operations</p>
+        <div class="p-block">
+          <h4>The problem</h4>
+          <p>Lead follow-up was hard to see. <span>With teams handling enquiries across two countries, managers had no single view of who was following up, which leads were going cold, or how conversion differed by team member and month.</span></p>
+        </div>
+        <div class="p-block">
+          <h4>What I built</h4>
+          <p>A Power BI report with dedicated pages for India operations, UAE operations and a founder's summary view. <span>DAX measures over a modelled dataset with a date dimension drive KPI cards, a monthly trend line, a clustered column chart and a detail table — all filterable through slicers by team member and month.</span></p>
+        </div>
+        <p class="impact"><b>Impact:</b> leadership can now spot pending follow-ups and conversion gaps per person and per month in seconds, instead of asking each team member for an update.</p>
+        <div class="p-tools">
+          <ul class="tags"><li class="hot">Power BI</li><li>DAX measures</li><li>Data modelling</li><li>Date dimension</li><li>Slicers &amp; drill-down</li></ul>
+        </div>
+      </div>
+      <div class="p-visual">
+        <h4>Report structure</h4>
+        <div class="tabs" aria-label="Report pages">
+          <span class="on">Founder's dashboard</span><span>India</span><span>UAE</span>
+        </div>
+        <h4>KPIs tracked</h4>
+        <ul class="kpi-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Total leads</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Interested vs not interested</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Follow-ups pending</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lead status breakdown</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conversion rate by team member</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Monthly trend &amp; comparison</li>
+        </ul>
+        <p class="v-note">Visuals: KPI cards · trend line chart · clustered column chart · detail table · slicers by HR / team member and month.</p>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project reveal">
+      <div>
+        <p class="p-num">PROJECT 03 · EXCEL AUTOMATION</p>
+        <h3>Multi-Country Recruitment Data Flow &amp; Dashboard</h3>
+        <p class="p-sub">Candidate pipelines for 7 destination countries, one live system</p>
+        <div class="p-block">
+          <h4>The problem</h4>
+          <p>Every destination country had its own sheet. <span>Documents, interviews, payments, police clearance, embassy stages, work permits, visas and travel were tracked in scattered files, so nobody could answer "where is this candidate stuck?" without opening seven spreadsheets.</span></p>
+        </div>
+        <div class="p-block">
+          <h4>What I built</h4>
+          <p>An automated Excel system that consolidates all seven country sheets into one formula-driven master dataset — 85 candidates across 44 tracked fields — feeding a live dashboard of 8 charts. <span>Over 3,400 formulas keep the master sheet, funnel and invoice tracking updated as country sheets change.</span></p>
+        </div>
+        <p class="impact"><b>Impact:</b> one live view replaced scattered sheets — pipeline stage, payment status and collections are visible at a glance, and 80 paid invoices totalling about AED 100,697 are reconciled in the same system.</p>
+        <div class="p-tools">
+          <ul class="tags"><li class="hot">Excel automation</li><li>3,400+ formulas</li><li>Dashboard design</li><li>MIS reporting</li><li>Invoice tracking</li></ul>
+        </div>
+      </div>
+      <div class="p-visual">
+        <h4>Destination countries consolidated</h4>
+        <ul class="chips">
+          <li>Bulgaria</li><li>Portugal</li><li>Montenegro</li><li>Serbia</li><li>Romania</li><li>Latvia</li><li>Slovakia</li>
+        </ul>
+        <div class="v-kpis">
+          <div class="v-kpi"><div class="n">85</div><div class="l">candidates in one master dataset</div></div>
+          <div class="v-kpi"><div class="n">44</div><div class="l">fields tracked per candidate journey</div></div>
+          <div class="v-kpi"><div class="n">8</div><div class="l">live dashboard charts</div></div>
+          <div class="v-kpi"><div class="n">AED <em>100,697</em></div><div class="l">across 80 paid invoices tracked</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="row"><span>Interviews completed</span><b>65 of 76 · 86%</b></div>
+          <div class="bar" role="img" aria-label="65 of 76 recorded interviews completed, 86 percent"><i style="width:85.5%"></i></div>
+        </div>
+        <h4 style="margin-top:20px">Pipeline stages tracked</h4>
+        <div class="flow" aria-label="Recruitment pipeline stages">
+          <span>Leads</span><i>→</i><span>Interview</span><i>→</i><span>Documents &amp; payment</span><i>→</i><span>PCC · MOFA · Embassy</span><i>→</i><span>Work permit &amp; visa</span><i>→</i><span>Travel &amp; joining</span>
+        </div>
+        <p class="v-note">Dashboard charts: candidates by country · interview status · payment status · visa status · monthly closings · collection vs balance · 5-stage funnel from leads to travel scheduled.</p>
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article class="project flip reveal">
+      <div>
+        <p class="p-num">PROJECT 04 · EXCEL AUTOMATION + DASHBOARD</p>
+        <h3>Construction Site &amp; Labour Tracker</h3>
+        <p class="p-sub">Daily operations, attendance, wages and expenses for one site</p>
+        <div class="p-block">
+          <h4>The problem</h4>
+          <p>Wage calculations were manual and error-prone. <span>Daily attendance, overtime, wage payments, pending balances and site expenses lived in separate registers, making it slow to answer the two questions that matter most: who has been paid, and who is still owed?</span></p>
+        </div>
+        <div class="p-block">
+          <h4>What I built</h4>
+          <p>A 6-sheet Excel system: daily site operations, an attendance &amp; wage register with auto-calculated hours, overtime and wages (1,000+ formulas), an expense tracker across 9 cost categories, a labour master register, a summary sheet and a performance dashboard with charts.</p>
+        </div>
+        <p class="impact"><b>Impact:</b> accurate wage and pending-payment visibility for 42 labourers — every rupee paid or owed is traceable to a day worked.</p>
+        <div class="p-tools">
+          <ul class="tags"><li class="hot">Excel tables &amp; formulas</li><li>Conditional formatting</li><li>Dashboard KPIs</li><li>Workforce tracking</li></ul>
+        </div>
+      </div>
+      <div class="p-visual">
+        <h4>Site scale</h4>
+        <div class="v-kpis">
+          <div class="v-kpi"><div class="n">42</div><div class="l">labourers on the master register</div></div>
+          <div class="v-kpi"><div class="n">1,263</div><div class="l">total working days recorded</div></div>
+          <div class="v-kpi"><div class="n">145 days</div><div class="l">highest individual attendance</div></div>
+          <div class="v-kpi"><div class="n">9</div><div class="l">expense cost categories tracked</div></div>
+        </div>
+        <div class="bar-row">
+          <div class="row"><span>Wages paid</span><b>₹9,34,310</b></div>
+          <div class="bar" role="img" aria-label="Wages paid 9,34,310 rupees"><i style="width:100%"></i></div>
+        </div>
+        <div class="bar-row">
+          <div class="row"><span>Wages pending</span><b>₹3,20,414</b></div>
+          <div class="bar" role="img" aria-label="Wages pending 3,20,414 rupees"><i class="amber" style="width:34.3%"></i></div>
+        </div>
+        <p class="v-note">Hours, overtime and wages calculate automatically from daily attendance entries — no manual arithmetic, no end-of-month surprises.</p>
+      </div>
+    </article>
+
+    <!-- Project 5: SQL supporting project -->
+    <article class="support-project reveal">
+      <div>
+        <p class="p-num">PROJECT 05 · SQL SERVER · INTERNSHIP</p>
+        <h3>Internship Applicants Database</h3>
+        <p class="p-sub">Three team sheets consolidated into one queryable database</p>
+        <p class="body">Applicant records were spread across <strong>3 separate team sheets</strong>, making even simple questions — how many applicants, from which source, at what status — slow to answer. I designed and loaded a single <strong>SQL Server (MSSQL) table of 1,020 applicant records</strong> and wrote verification queries to check the load and summarise applicants by course, lead source and status. A foundations project, but a real one: database design, data loading and aggregate querying on live recruitment data.</p>
+        <div class="p-tools">
+          <ul class="tags"><li class="hot">SQL Server (MSSQL)</li><li>Database design</li><li>Data loading</li><li>Aggregate queries</li></ul>
+        </div>
+      </div>
+      <div>
+        <div class="support-stats">
+          <div class="support-stat"><div class="n">1,020</div><div class="l">applicant records in one table</div></div>
+          <div class="support-stat"><div class="n">3 → 1</div><div class="l">team sheets consolidated into a single database</div></div>
+        </div>
+        <ul class="query-list" aria-label="Verification queries written">
+          <li>COUNT(*) total applicants</li>
+          <li>GROUP BY course</li>
+          <li>WHERE lead source</li>
+          <li>WHERE status = Interested</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Experience</p>
+      <h2>From intern to full-time analyst</h2>
+      <p>Four roles across India and the UAE, each one closer to owning reporting end-to-end.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item now reveal">
+        <p class="t-when">JUN 2026 — PRESENT</p>
+        <h3>Data Analyst &amp; Specialised Mentor</h3>
+        <p class="t-org">Job Integral · Kottakkal, Kerala</p>
+        <p>Promoted from intern based on performance and project contributions. I build <strong>Power BI dashboards and automated Excel systems</strong> for admissions, workforce and recruitment reporting, and mentor students in Power BI, Excel, SQL and business intelligence.</p>
+      </div>
+      <div class="t-item reveal">
+        <p class="t-when">MAR 2026 — APR 2026</p>
+        <h3>Data Analyst Intern</h3>
+        <p class="t-org">Job Integral · Kottakkal, Kerala</p>
+        <p>Built the <strong>CANLEA admissions &amp; student performance report</strong> in Power BI and consolidated <strong>1,020 applicant records into a SQL Server database</strong>, alongside data preparation, KPI tracking and dashboard support for admissions, workforce, recruitment and operations — with a focus on <strong>data cleaning, validation and documentation</strong>.</p>
+      </div>
+      <div class="t-item reveal">
+        <p class="t-when">NOV 2025 — MAY 2026</p>
+        <h3>AI Report Verification Intern</h3>
+        <p class="t-org">Master N Masters</p>
+        <p>Verified AI-generated reports for <strong>data accuracy, KPI consistency and compliance</strong> — running validation and reconciliation checks, flagging anomalies and calculation errors, and maintaining documentation for data integrity and traceability.</p>
+      </div>
+      <div class="t-item reveal">
+        <p class="t-when">MAY 2025 — AUG 2025</p>
+        <h3>Data Analyst Intern</h3>
+        <p class="t-org">Data GUC · UAE</p>
+        <p>Four-month internship covering data collection, cleaning, preprocessing and analysis. Built <strong>Power BI dashboards for KPIs and performance trends</strong> and supported sales, marketing and operations teams with reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <span class="yr">2024–2025</span>
+          <b>Advanced Certification in Data Analytics</b>
+          <span>IIT Roorkee &amp; Intellipaat</span>
+        </div>
+        <div class="edu-item">
+          <span class="yr">2021–2024</span>
+          <b>Bachelor of Arts in Economics</b>
+          <span>University of Calicut</span>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <h3>Certifications</h3>
+        <div class="edu-item">
+          <span class="yr">2025</span>
+          <b>Power BI Certification</b>
+          <span>Intellipaat</span>
+        </div>
+        <div class="edu-item">
+          <span class="yr">2025</span>
+          <b>Prompt Engineering for Generative AI Tools</b>
+          <span>Edapt</span>
+        </div>
+        <div class="edu-item">
+          <span class="yr">2025</span>
+          <b>Deloitte Data Analytics Job Simulation</b>
+          <span>Forage</span>
+        </div>
+        <div class="edu-item">
+          <span class="yr">2025</span>
+          <b>Tata Data Visualization Job Simulation</b>
+          <span>Forage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-label="Data Talks SQL series">
+  <div class="wrap">
+    <div class="talks reveal">
+      <div>
+        <p class="kicker" style="color:#7fe0d2">Beyond the dashboards</p>
+        <h2>Data_Talks — SQL, explained daily</h2>
+        <p>I publish a daily short video series on LinkedIn breaking down one SQL concept at a time — joins, filtering, grouping and the interview questions behind them. Teaching a concept clearly is the best test of understanding it, and it keeps my SQL sharp every single day.</p>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/shahanaktdatanalyst" target="_blank" rel="noopener">Watch on LinkedIn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <div class="sql-card" aria-label="Example SQL from the Data Talks series">
+        <span class="cm">-- Day 8: INNER JOIN</span><br>
+        <span class="kw">SELECT</span> o.order_id, p.amount<br>
+        <span class="kw">FROM</span> orders o<br>
+        <span class="kw">INNER JOIN</span> payments p<br>
+        &nbsp;&nbsp;<span class="kw">ON</span> o.order_id = p.order_id;<br>
+        <span class="cm">-- No match? That row is dropped.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" style="padding-top:8px">
+  <div class="wrap reveal">
+    <p class="kicker">Contact</p>
+    <h2>Let's talk about your data</h2>
+    <p>I'm looking for a Data Analyst role where dashboards, automation and clear insight matter. I'm currently based in Dubai, UAE — the fastest way to reach me is email or LinkedIn.</p>
+    <div class="cta-row">
+      <a class="btn btn-dark" href="mailto:fathimashahana061@gmail.com">fathimashahana061@gmail.com</a>
+      <button class="btn btn-outline" type="button" id="copyEmail">Copy email</button>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/shahanaktdatanalyst" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-outline" href="tel:+971558431811">+971 55 843 1811</a>
+    </div>
+    <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> Fathima Shahana · Data Analyst, Dubai, UAE</span>
+    <span>
+      <a href="#projects">Projects</a> ·
+      <a href="#experience">Experience</a> ·
+      <a href="https://www.linkedin.com/in/shahanaktdatanalyst" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var btn = document.getElementById('copyEmail');
+  var note = document.getElementById('copyNote');
+  btn.addEventListener('click', function(){
+    var email = 'fathimashahana061@gmail.com';
+    function done(){ note.textContent = 'Email copied — paste it anywhere.'; }
+    function fail(){ note.textContent = email; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? done() : fail(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
