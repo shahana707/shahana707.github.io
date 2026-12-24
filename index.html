@@ -210,6 +210,44 @@ section{padding:72px 0}
 }
 .kpi-list svg{width:15px;height:15px;color:#35c4b2;flex:none;margin-top:3px}
 .v-note{font-size:12.5px;color:#8fb0ba;margin-top:16px;line-height:1.55}
+/* anonymised mock dashboard previews (sample data, built in-page) */
+.mock{margin:20px 0 2px}
+.mock-frame{background:#f6f9fa;color:#10222b;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.mock-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0e3049;color:#fff;padding:10px 14px}
+.mock-bar b{font-size:12.5px;letter-spacing:.02em}
+.mock-bar .sample{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#f2b544;color:#231800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.mock-body{padding:14px}
+.mock-slicers{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mock-slicers span{font-size:11px;font-weight:600;color:#33535f;background:#fff;border:1px solid #cfdee2;border-radius:8px;padding:4px 9px}
+.mock-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mock-kpi{background:#fff;border:1px solid #d7e2e5;border-top:3px solid #17a398;border-radius:10px;padding:9px 10px}
+.mock-kpi.amber{border-top-color:#f2b544}
+.mock-kpi .n{font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;font-weight:800;line-height:1.15;color:#0a2233}
+.mock-kpi .l{font-size:10.5px;color:#5b7480;line-height:1.35;margin-top:2px}
+.mock-charts{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin-top:10px}
+.mock-chart{background:#fff;border:1px solid #d7e2e5;border-radius:10px;padding:11px 12px;min-width:0}
+.mock-chart h5{margin:0 0 10px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#5b7480;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.cols{display:flex;align-items:flex-end;gap:7px;height:88px;border-bottom:2px solid #d7e2e5;padding:0 2px}
+.cols i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#35c4b2,#0e7c7b)}
+.cols i.amber{background:linear-gradient(180deg,#ffc95e,#e09a1f)}
+.col-labels{display:flex;gap:7px;margin-top:6px}
+.col-labels span{flex:1;text-align:center;font-size:10px;color:#5b7480}
+.donut-wrap{display:flex;align-items:center;gap:12px}
+.donut{width:82px;height:82px;border-radius:50%;flex:none;position:relative}
+.donut::after{content:"";position:absolute;inset:19px;background:#fff;border-radius:50%}
+.donut-legend{list-style:none;margin:0;padding:0;font-size:11px;color:#33535f;display:grid;gap:5px}
+.donut-legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:6px}
+.hrow{display:grid;grid-template-columns:70px 1fr 36px;align-items:center;gap:8px;font-size:11px;color:#33535f;margin-bottom:9px}
+.hrow:last-child{margin-bottom:0}
+.hrow .track2{height:10px;background:#eaf1f2;border-radius:99px;overflow:hidden}
+.hrow .track2 i{display:block;height:100%;background:linear-gradient(90deg,#17a398,#35c4b2);border-radius:99px}
+.hrow .track2 i.amber{background:linear-gradient(90deg,#e09a1f,#f2b544)}
+.hrow b{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#0a2233;text-align:right}
+.funnel{display:grid;gap:6px}
+.funnel div{margin:0 auto;text-align:center;font-size:11px;font-weight:600;color:#fff;border-radius:7px;padding:6px 8px;background:linear-gradient(90deg,#0e7c7b,#17a398);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.funnel div:nth-child(4),.funnel div:nth-child(5){background:linear-gradient(90deg,#e09a1f,#f2b544);color:#231800}
+.mock-cap{font-size:12px;color:#8fb0ba;font-style:italic;line-height:1.55;margin-top:10px}
+@media (max-width:560px){.mock-kpis{grid-template-columns:1fr 1fr}.mock-charts{grid-template-columns:1fr}}
 .support-project{
   display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;
   background:var(--surface-2);border:1px solid var(--line);border-radius:20px;
@@ -433,6 +471,38 @@ footer a:hover{color:var(--teal)}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lead source performance</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Total dropouts</li>
         </ul>
+        <figure class="mock" aria-label="Mock preview of the admissions dashboard executive overview, with sample KPI cards, a monthly applications chart and a lead source breakdown">
+          <div class="mock-frame" aria-hidden="true">
+            <div class="mock-bar"><b>Admissions — Executive Overview</b><span class="sample">Sample data</span></div>
+            <div class="mock-body">
+              <div class="mock-slicers"><span>Batch ▾</span><span>Course category ▾</span><span>Lead source ▾</span><span>Month ▾</span></div>
+              <div class="mock-kpis">
+                <div class="mock-kpi"><div class="n">1,250</div><div class="l">Total applications</div></div>
+                <div class="mock-kpi"><div class="n">64%</div><div class="l">Team conversion rate</div></div>
+                <div class="mock-kpi"><div class="n">88%</div><div class="l">Pass rate</div></div>
+                <div class="mock-kpi amber"><div class="n">7%</div><div class="l">Dropout rate</div></div>
+              </div>
+              <div class="mock-charts">
+                <div class="mock-chart"><h5>Applications by month</h5>
+                  <div class="cols"><i style="height:45%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:70%"></i><i class="amber" style="height:86%"></i><i style="height:76%"></i></div>
+                  <div class="col-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+                </div>
+                <div class="mock-chart"><h5>Lead source share</h5>
+                  <div class="donut-wrap">
+                    <div class="donut" style="background:conic-gradient(#17a398 0 38%,#0e3049 38% 65%,#f2b544 65% 86%,#c8d8dc 86% 100%)"></div>
+                    <ul class="donut-legend">
+                      <li><i style="background:#17a398"></i>Web · 38%</li>
+                      <li><i style="background:#0e3049"></i>Referral · 27%</li>
+                      <li><i style="background:#f2b544"></i>Social · 21%</li>
+                      <li><i style="background:#c8d8dc"></i>Walk-in · 14%</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mock-cap">Anonymised illustrative preview — recreated with sample data for confidentiality.</figcaption>
+        </figure>
         <p class="v-note">Sliced by batch, course category, lead source, stream type, board and month — a commercial-performance view of admissions, conversion and retention.</p>
       </div>
     </article>
@@ -470,6 +540,38 @@ footer a:hover{color:var(--teal)}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conversion rate by team member</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Monthly trend &amp; comparison</li>
         </ul>
+        <figure class="mock" aria-label="Mock preview of the HR and lead performance dashboard, with sample KPI cards, a monthly lead trend line and conversion by team member">
+          <div class="mock-frame" aria-hidden="true">
+            <div class="mock-bar"><b>Lead Performance — Leadership Summary</b><span class="sample">Sample data</span></div>
+            <div class="mock-body">
+              <div class="mock-slicers"><span>Region ▾</span><span>Team member ▾</span><span>Month ▾</span></div>
+              <div class="mock-kpis">
+                <div class="mock-kpi"><div class="n">860</div><div class="l">Total leads</div></div>
+                <div class="mock-kpi"><div class="n">42%</div><div class="l">Interested</div></div>
+                <div class="mock-kpi amber"><div class="n">96</div><div class="l">Follow-ups pending</div></div>
+                <div class="mock-kpi"><div class="n">31%</div><div class="l">Conversion rate</div></div>
+              </div>
+              <div class="mock-charts">
+                <div class="mock-chart"><h5>Leads — monthly trend</h5>
+                  <svg viewBox="0 0 260 92" width="100%" height="92" preserveAspectRatio="none" focusable="false">
+                    <path d="M8,72 L58,58 L108,64 L158,42 L208,30 L252,20 L252,92 L8,92 Z" fill="rgba(23,163,152,.16)"/>
+                    <polyline points="8,72 58,58 108,64 158,42 208,30 252,20" fill="none" stroke="#0e7c7b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="208" cy="30" r="4.5" fill="#f2b544" stroke="#fff" stroke-width="2"/>
+                    <circle cx="252" cy="20" r="4.5" fill="#0e7c7b" stroke="#fff" stroke-width="2"/>
+                  </svg>
+                  <div class="col-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+                </div>
+                <div class="mock-chart"><h5>Conversion by team member</h5>
+                  <div class="hrow"><span>Member A</span><span class="track2"><i style="width:82%"></i></span><b>38%</b></div>
+                  <div class="hrow"><span>Member B</span><span class="track2"><i style="width:71%"></i></span><b>33%</b></div>
+                  <div class="hrow"><span>Member C</span><span class="track2"><i style="width:60%"></i></span><b>28%</b></div>
+                  <div class="hrow"><span>Member D</span><span class="track2"><i class="amber" style="width:47%"></i></span><b>22%</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mock-cap">Anonymised illustrative preview — recreated with sample data for confidentiality.</figcaption>
+        </figure>
         <p class="v-note">Visuals: KPI cards · trend line chart · clustered column chart · detail table · slicers by HR / team member and month.</p>
       </div>
     </article>
@@ -512,6 +614,38 @@ footer a:hover{color:var(--teal)}
         <div class="flow" aria-label="Recruitment pipeline stages">
           <span>Leads</span><i>→</i><span>Interview</span><i>→</i><span>Documents &amp; payment</span><i>→</i><span>PCC · MOFA · Embassy</span><i>→</i><span>Work permit &amp; visa</span><i>→</i><span>Travel &amp; joining</span>
         </div>
+        <figure class="mock" aria-label="Mock preview of the multi-country recruitment dashboard, with sample KPI cards, a five-stage pipeline funnel and candidates by destination">
+          <div class="mock-frame" aria-hidden="true">
+            <div class="mock-bar"><b>Recruitment Pipeline — Live Dashboard</b><span class="sample">Sample data</span></div>
+            <div class="mock-body">
+              <div class="mock-slicers"><span>Destination ▾</span><span>Pipeline stage ▾</span><span>Month ▾</span></div>
+              <div class="mock-kpis">
+                <div class="mock-kpi"><div class="n">120</div><div class="l">Candidates tracked</div></div>
+                <div class="mock-kpi"><div class="n">82%</div><div class="l">Interviews completed</div></div>
+                <div class="mock-kpi"><div class="n">34</div><div class="l">Visas in process</div></div>
+                <div class="mock-kpi amber"><div class="n">18</div><div class="l">Travel scheduled</div></div>
+              </div>
+              <div class="mock-charts">
+                <div class="mock-chart"><h5>Pipeline funnel</h5>
+                  <div class="funnel">
+                    <div style="width:100%">Leads</div>
+                    <div style="width:82%">Interview</div>
+                    <div style="width:64%">Documents &amp; payment</div>
+                    <div style="width:46%">Work permit &amp; visa</div>
+                    <div style="width:32%">Travel</div>
+                  </div>
+                </div>
+                <div class="mock-chart"><h5>Candidates by destination</h5>
+                  <div class="hrow"><span>Country A</span><span class="track2"><i style="width:100%"></i></span><b>42</b></div>
+                  <div class="hrow"><span>Country B</span><span class="track2"><i style="width:79%"></i></span><b>33</b></div>
+                  <div class="hrow"><span>Country C</span><span class="track2"><i style="width:64%"></i></span><b>27</b></div>
+                  <div class="hrow"><span>Country D</span><span class="track2"><i class="amber" style="width:43%"></i></span><b>18</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mock-cap">Anonymised illustrative preview — recreated with sample data for confidentiality.</figcaption>
+        </figure>
         <p class="v-note">Dashboard charts: candidates by country · interview status · payment status · visa status · monthly closings · 5-stage funnel from leads to travel scheduled.</p>
       </div>
     </article>
@@ -550,6 +684,38 @@ footer a:hover{color:var(--teal)}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Paid vs pending status visible per worker</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Site expenses tracked by cost category</li>
         </ul>
+        <figure class="mock" aria-label="Mock preview of the construction site and labour tracker dashboard, with sample KPI cards, weekly attendance bars and expense share by category">
+          <div class="mock-frame" aria-hidden="true">
+            <div class="mock-bar"><b>Site &amp; Labour — Performance Dashboard</b><span class="sample">Sample data</span></div>
+            <div class="mock-body">
+              <div class="mock-slicers"><span>Week ▾</span><span>Cost category ▾</span><span>Payment status ▾</span></div>
+              <div class="mock-kpis">
+                <div class="mock-kpi"><div class="n">45</div><div class="l">Workers on register</div></div>
+                <div class="mock-kpi"><div class="n">1,300</div><div class="l">Working days recorded</div></div>
+                <div class="mock-kpi"><div class="n">93%</div><div class="l">Attendance rate</div></div>
+                <div class="mock-kpi amber"><div class="n">6</div><div class="l">Workers — payment pending</div></div>
+              </div>
+              <div class="mock-charts">
+                <div class="mock-chart"><h5>Attendance by week</h5>
+                  <div class="cols"><i style="height:64%"></i><i style="height:76%"></i><i style="height:58%"></i><i class="amber" style="height:88%"></i><i style="height:72%"></i><i style="height:82%"></i></div>
+                  <div class="col-labels"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span>Wk 5</span><span>Wk 6</span></div>
+                </div>
+                <div class="mock-chart"><h5>Expense share by category</h5>
+                  <div class="donut-wrap">
+                    <div class="donut" style="background:conic-gradient(#17a398 0 44%,#0e3049 44% 66%,#f2b544 66% 84%,#c8d8dc 84% 100%)"></div>
+                    <ul class="donut-legend">
+                      <li><i style="background:#17a398"></i>Materials · 44%</li>
+                      <li><i style="background:#0e3049"></i>Equipment · 22%</li>
+                      <li><i style="background:#f2b544"></i>Transport · 18%</li>
+                      <li><i style="background:#c8d8dc"></i>Other · 16%</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mock-cap">Anonymised illustrative preview — recreated with sample data for confidentiality.</figcaption>
+        </figure>
         <p class="v-note">Hours, overtime and wages calculate automatically from daily attendance entries — no manual arithmetic, no end-of-month surprises.</p>
       </div>
     </article>
